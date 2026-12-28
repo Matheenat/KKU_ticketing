@@ -67,3 +67,9 @@ CREATE TABLE user_token(
     purpose     VARCHAR(15)  NOT NULL CHECK (purpose IN ('verify_email', 'reset_password')),
     expires_at  TIMESTAMPTZ  NOT NULL
 );
+
+CREATE TABLE session(
+    token_hash  VARCHAR(64)  PRIMARY KEY,
+    user_id     UUID         NOT NULL REFERENCES users(user_id) ON DELETE CASCADE,
+    expires_at  TIMESTAMPTZ  NOT NULL
+);
