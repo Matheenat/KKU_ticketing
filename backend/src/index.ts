@@ -1,8 +1,9 @@
 import { Elysia } from "elysia";
 import { authRoutes } from "./routes/auth";
+import { loginRoutes } from "./routes/login";
 
-const app = new Elysia()
+new Elysia()
   .use(authRoutes)
-  .listen(3000);
-
+  .use(loginRoutes)
+  .listen(3000)
 console.log("Running on http://localhost:3000");
