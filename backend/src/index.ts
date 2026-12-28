@@ -1,8 +1,8 @@
 import { Elysia } from "elysia";
-import { sql } from "bun";
+import { authRoutes } from "./routes/auth";
 
 const app = new Elysia()
-  .get("/categories", () => sql`SELECT * FROM category`)
+  .use(authRoutes)
   .listen(3000);
 
 console.log("Running on http://localhost:3000");
